@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unique Design | Catalog</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#">Unique <span>Design</span></a>
+
+      <div class="nav-actions">
+        <div class="dropdown" id="categoriesDropdown">
+          <button class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+            Categories
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
+          <div class="dropdown-menu" role="menu" aria-label="Categories list">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+        <a class="admin-link" href="./admin.html" title="Admin">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <h1>Customization to your specification</h1>
+      <p>Elegant pieces curated just for you.</p>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <div class="toolbar">
+      <div class="chip" id="activeCategoryChip">All Products</div>
+    </div>
+
+    <div id="productsGrid" class="grid">
+      <!-- Product cards injected by JS -->
+    </div>
+
+    <div id="loader" class="loader" hidden></div>
+    <div id="emptyState" class="empty" hidden>No products to show.</div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Unique Design. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

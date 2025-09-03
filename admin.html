@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Unique Design | Admin</title>
+  <link rel="stylesheet" href="./css/styles.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">Unique <span>Design</span></a>
+      <div class="nav-actions">
+        <button id="logoutBtn" class="btn-secondary" hidden>Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container admin">
+    <!-- Login Card -->
+    <section id="loginCard" class="card max-480">
+      <h2>Admin Login</h2>
+      <form id="loginForm" class="form">
+        <label>Email
+          <input type="email" id="loginEmail" placeholder="admin@example.com" required />
+        </label>
+        <label>Password
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+        </label>
+        <button class="btn-primary" type="submit">Sign In</button>
+      </form>
+      <p class="muted">Only admins can add or edit content.</p>
+      <div id="loginError" class="error" hidden></div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="adminDashboard" hidden>
+      <div class="grid-2">
+        <!-- Add Category -->
+        <div class="card">
+          <h3>Add Category</h3>
+          <form id="categoryForm" class="form">
+            <label>Category Name
+              <input type="text" id="categoryName" placeholder="e.g. Glass" required />
+            </label>
+            <button class="btn-primary" type="submit">Add Category</button>
+          </form>
+          <div class="list" id="categoriesList"></div>
+        </div>
+
+        <!-- Add Product -->
+        <div class="card">
+          <h3>Add Product</h3>
+          <form id="productForm" class="form" enctype="multipart/form-data">
+            <label>Product Name
+              <input type="text" id="productName" placeholder="e.g. Perfume Bottle" required />
+            </label>
+
+            <label>Description
+              <textarea id="productDesc" rows="3" placeholder="Short description" required></textarea>
+            </label>
+
+            <label>Category
+              <select id="productCategory" required></select>
+            </label>
+
+            <label>Image
+              <input type="file" id="productImage" accept="image/*" required />
+            </label>
+
+            <label class="checkbox">
+              <input type="checkbox" id="productActive" checked />
+              <span>Active</span>
+            </label>
+
+            <button class="btn-primary" type="submit">Add Product</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Products Table -->
+      <div class="card">
+        <h3>Products</h3>
+        <div class="table-wrap">
+          <table class="table" id="productsTable">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Active</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody><!-- filled by JS --></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>
